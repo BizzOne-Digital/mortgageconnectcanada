@@ -1,26 +1,111 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --navy: #0b151f;
+  --charcoal: #121c26;
+  --gold: #d4af37;
+  --champagne: #f5d78a;
+  --antique: #b48332;
+  --ivory: #faf8f3;
+  --slate: #64748b;
+  --ink: #101827;
+  --gold-gradient: linear-gradient(135deg, #fce7ad 0%, #d9b25d 50%, #b48332 100%);
+  --header-h: 84px;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-navy: var(--navy);
+  --color-charcoal: var(--charcoal);
+  --color-gold: var(--gold);
+  --color-champagne: var(--champagne);
+  --color-antique: var(--antique);
+  --color-ivory: var(--ivory);
+  --color-slate: var(--slate);
+  --color-ink: var(--ink);
+  /* Darker gold that passes WCAG AA on ivory/white backgrounds */
+  --color-gold-deep: #8a6420;
+  --font-serif: var(--font-playfair), Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-inter), system-ui, -apple-system, "Segoe UI", sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--header-h) + 12px);
+  -webkit-text-size-adjust: 100%;
+}
+body {
+  background: var(--ivory);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+}
+
+:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; border-radius: 2px; }
+
+@layer components {
+  .container-x { @apply mx-auto w-full max-w-[1280px] px-5 sm:px-8; }
+  .eyebrow { @apply text-[0.72rem] font-semibold uppercase tracking-[0.32em]; }
+  .h-display { font-family: var(--font-serif); font-size: clamp(2.1rem, 4.6vw, 3.9rem); line-height: 1.08; letter-spacing: -0.01em; }
+  .h-section { font-family: var(--font-serif); font-size: clamp(1.8rem, 3.2vw, 2.7rem); line-height: 1.15; }
+  .text-gold-grad { background: var(--gold-gradient); -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+  .btn { @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-md px-6 text-[0.95rem] font-semibold transition duration-300 disabled:cursor-not-allowed disabled:opacity-60; }
+  .btn-gold { background: var(--gold-gradient); background-size: 140% 140%; background-position: 0% 0%; @apply text-navy shadow-[0_8px_24px_-12px_rgba(212,175,55,0.7)]; }
+  .btn-gold:hover { background-position: 100% 100%; @apply -translate-y-0.5 shadow-[0_14px_28px_-12px_rgba(212,175,55,0.8)]; }
+  .btn-outline { @apply border border-gold/80 text-white hover:border-champagne hover:bg-gold/10; }
+  .btn-outline-dark { @apply border border-gold-deep/50 text-ink hover:border-gold-deep hover:bg-gold/10; }
+
+  .card-lux { @apply rounded-[4px] border border-[#e8e2d4] bg-white shadow-[0_10px_30px_-18px_rgba(11,21,31,0.35)] transition duration-300; }
+  .gold-rule { height: 1px; background: linear-gradient(90deg, transparent, var(--gold), transparent); }
+
+  .field-label { @apply mb-1.5 block text-sm font-medium text-ink; }
+  .field { @apply block min-h-12 w-full rounded-[4px] border border-[#d9d3c4] bg-white px-3.5 py-2.5 text-[0.95rem] text-ink placeholder:text-slate/70 transition focus:border-gold-deep focus:outline-none focus:ring-2 focus:ring-gold/30; }
+  .field[aria-invalid="true"] { @apply border-red-600 ring-1 ring-red-600/20; }
+  .field-error { @apply mt-1 text-sm text-red-700; }
+
+  /* Hero entrance — pure CSS so content is visible without waiting for JS */
+  .rise { opacity: 0; transform: translateY(18px); animation: rise 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) forwards; }
+  .hero-zoom { animation: zoom 7s ease-out forwards; transform: scale(1.06); }
+}
+
+@keyframes rise { to { opacity: 1; transform: none; } }
+@keyframes zoom { to { transform: scale(1); } }
+
+/* Native <dialog> modal transitions */
+dialog.lux-dialog { opacity: 0; transform: translateY(16px) scale(0.98); transition: opacity 0.25s, transform 0.25s, overlay 0.25s allow-discrete, display 0.25s allow-discrete; }
+dialog.lux-dialog[open] { opacity: 1; transform: none; }
+@starting-style { dialog.lux-dialog[open] { opacity: 0; transform: translateY(16px) scale(0.98); } }
+dialog.lux-dialog::backdrop { background: rgba(5, 10, 16, 0.72); backdrop-filter: blur(2px); }
+
+/* FAQ accordion (details/summary) */
+details.faq > summary { list-style: none; }
+details.faq > summary::-webkit-details-marker { display: none; }
+details.faq .faq-body { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.3s ease; }
+details.faq[open] .faq-body { grid-template-rows: 1fr; }
+details.faq[open] .faq-icon { transform: rotate(45deg); }
+
+/* ---------- Admin ---------- */
+@layer components {
+  .admin-label { @apply mb-1 block text-xs font-semibold uppercase tracking-wide text-slate-600; }
+  .admin-input { @apply block min-h-10 w-full rounded border border-slate-300 bg-white px-3 py-2 text-sm text-ink focus:border-[#8a6420] focus:outline-none focus:ring-2 focus:ring-[#d4af37]/30; }
+  .admin-btn { @apply inline-flex min-h-9 items-center gap-1.5 rounded border border-slate-300 bg-white px-3 text-sm font-medium text-ink transition hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-50; }
+  .admin-btn-primary { @apply border-[#8a6420] bg-[#8a6420] text-white hover:bg-[#755418]; }
+  .admin-btn-danger { @apply border-red-600 bg-red-600 text-white hover:bg-red-700; }
+  .admin-card { @apply rounded-md border border-slate-200 bg-white shadow-sm; }
+  .admin-table { @apply w-full text-left text-sm; }
+  .admin-table th { @apply border-b border-slate-200 bg-slate-50 px-3 py-2.5 text-xs font-semibold uppercase tracking-wide text-slate-600; }
+  .admin-table td { @apply border-b border-slate-100 px-3 py-3 align-top; }
+}
+
+/* Scroll reveal — progressive enhancement, never hides content when unsupported */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .reveal { animation: reveal-in linear both; animation-timeline: view(); animation-range: entry 0% entry 40%; }
   }
 }
-
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
-}
+@keyframes reveal-in { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
