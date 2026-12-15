@@ -22,6 +22,7 @@ async function main() {
   await PageContent.updateOne({ pageKey: "home" }, { $set: { "sections.heroHeadline": def("home", "heroHeadline"), "sections.aboutImage": def("home", "aboutImage") } });
   await Service.updateOne({ slug: "renewals-switches" }, { $set: { imageAlt: "Professional reviewing mortgage paperwork at a desk" } });
   await PageContent.updateOne({ pageKey: "about" }, { $set: { "sections.agentBio": def("about", "agentBio"), "sections.agentPhoto": def("about", "agentPhoto") } });
+  for (const svc of DEFAULT_SERVICES) await Service.updateOne({ slug: svc.slug, imageUrl: svc.imageUrl }, { $set: { imageAlt: svc.imageAlt } });
   const c = DEFAULT_SERVICES.find((x) => x.slug === "commercial-mortgages")!;
   if (!(await Service.exists({ slug: c.slug }))) await Service.create(c);
   console.log("Client updates applied.");
