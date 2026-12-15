@@ -19,7 +19,8 @@ async function main() {
     for (const k of ["instagram", "tiktok"] as const) if (!d.socialLinks[k]) d.socialLinks[k] = DEFAULT_SETTINGS.socialLinks[k];
     s.data = d; s.markModified("data"); await s.save();
   }
-  await PageContent.updateOne({ pageKey: "home" }, { $set: { "sections.heroHeadline": def("home", "heroHeadline") } });
+  await PageContent.updateOne({ pageKey: "home" }, { $set: { "sections.heroHeadline": def("home", "heroHeadline"), "sections.aboutImage": def("home", "aboutImage") } });
+  await Service.updateOne({ slug: "renewals-switches" }, { $set: { imageAlt: "Professional reviewing mortgage paperwork at a desk" } });
   await PageContent.updateOne({ pageKey: "about" }, { $set: { "sections.agentBio": def("about", "agentBio"), "sections.agentPhoto": def("about", "agentPhoto") } });
   const c = DEFAULT_SERVICES.find((x) => x.slug === "commercial-mortgages")!;
   if (!(await Service.exists({ slug: c.slug }))) await Service.create(c);
