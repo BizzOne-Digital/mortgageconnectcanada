@@ -48,6 +48,8 @@ export function SettingsForm() {
           {txt("phoneDisplay", "Phone (short display)")}
           {txt("email", "Email")}
           {txt("serviceArea", "Service area")}
+          {txt("whatsapp", "WhatsApp number (digits with country code, e.g. 16473891711; empty hides the button)")}
+          {txt("promoText", "Green promo banner text (empty hides it)", true)}
         </section>
         <section className="admin-card space-y-4 p-6">
           <h2 className="font-semibold">Licensing</h2>
@@ -56,12 +58,15 @@ export function SettingsForm() {
           {txt("agentLicense", "Agent license #")}
           {txt("brokerageName", "Brokerage name")}
           {txt("brokerageLicense", "Brokerage FSRA license #")}
+          {txt("brokerageAddress", "Brokerage address")}
+          {txt("brokeragePhone", "Brokerage office phone")}
+          <ImageUpload label="Brokerage logo (optional)" folder="misc" value={s.brokerageLogoUrl} onChange={(v) => setS({ ...s, brokerageLogoUrl: v })} aspect="aspect-[3/1]" />
           <p className="rounded bg-amber-50 p-3 text-xs text-amber-900">Licensing details and brokerage disclosures must be confirmed by the agent and brokerage before launch.</p>
         </section>
         <section className="admin-card space-y-4 p-6">
           <h2 className="font-semibold">Social media (shown only when filled in)</h2>
-          {(["facebook", "instagram", "linkedin", "youtube"] as const).map((k) => (
-            <label key={k} className="block"><span className="admin-label capitalize">{k} URL</span><input className="admin-input" placeholder="https://" value={s.socialLinks[k]} onChange={(e) => setS({ ...s, socialLinks: { ...s.socialLinks, [k]: e.target.value } })} />{errors[`socialLinks.${k}`] && <span className="text-sm text-red-700">{errors[`socialLinks.${k}`]}</span>}</label>
+          {(["facebook", "instagram", "tiktok", "linkedin", "youtube"] as const).map((k) => (
+            <label key={k} className="block"><span className="admin-label capitalize">{k} URL</span><input className="admin-input" placeholder="https://" value={s.socialLinks[k] ?? ""} onChange={(e) => setS({ ...s, socialLinks: { ...s.socialLinks, [k]: e.target.value } })} />{errors[`socialLinks.${k}`] && <span className="text-sm text-red-700">{errors[`socialLinks.${k}`]}</span>}</label>
           ))}
         </section>
         <section className="admin-card space-y-4 p-6">

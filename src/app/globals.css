@@ -109,3 +109,8 @@ details.faq[open] .faq-icon { transform: rotate(45deg); }
   }
 }
 @keyframes reveal-in { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+
+/* Green promo strip: gentle blink */
+@keyframes promo-blink { 0%, 100% { opacity: 1; } 50% { opacity: .35; } }
+.promo-blink { animation: promo-blink 1.6s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .promo-blink { animation: none; } }

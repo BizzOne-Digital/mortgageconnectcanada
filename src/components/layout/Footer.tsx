@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Mail, MapPin, Phone } from "lucide-react";
+import { SocialIcon } from "@/components/shared/SocialIcons";
 import { Logo } from "@/components/shared/Logo";
 import { PolicyDialogs } from "./PolicyDialogs";
 import { telHref } from "@/lib/utils";
@@ -15,8 +16,8 @@ export function Footer({ settings, services }: { settings: SiteSettings; service
           <Logo logoUrl={settings.logoUrl} name={settings.businessName} />
           <p className="mt-6 max-w-xs text-sm leading-relaxed">Personalized mortgage guidance for homebuyers, homeowners and investors across {settings.serviceArea}.</p>
           {social.length > 0 && (
-            <ul className="mt-5 flex flex-wrap gap-3 text-sm">
-              {social.map(([k, v]) => <li key={k}><a href={v} target="_blank" rel="noopener noreferrer" className="capitalize text-champagne hover:underline">{k}</a></li>)}
+            <ul className="mt-5 flex flex-wrap gap-3">
+              {social.map(([k, v]) => <li key={k}><a href={v} target="_blank" rel="noopener noreferrer" aria-label={k} title={k} className="grid h-10 w-10 place-items-center rounded-full border border-gold/40 text-champagne transition hover:bg-gold hover:text-navy"><SocialIcon name={k} /></a></li>)}
             </ul>
           )}
         </div>
@@ -39,6 +40,7 @@ export function Footer({ settings, services }: { settings: SiteSettings; service
           <ul className="mt-5 space-y-3 text-sm">
             <li><a href={telHref(settings.phone)} className="flex items-center gap-3 hover:text-champagne"><Phone className="h-4 w-4 text-gold" aria-hidden="true" />{settings.phone}</a></li>
             <li><a href={`mailto:${settings.email}`} className="flex items-center gap-3 break-all hover:text-champagne"><Mail className="h-4 w-4 shrink-0 text-gold" aria-hidden="true" />{settings.email}</a></li>
+            {settings.whatsapp && <li><a href={`https://wa.me/${settings.whatsapp}`} target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 hover:text-champagne"><SocialIcon name="whatsapp" className="h-4 w-4 text-gold" />WhatsApp</a></li>}
             <li className="flex items-center gap-3"><MapPin className="h-4 w-4 text-gold" aria-hidden="true" />{settings.serviceArea}</li>
           </ul>
         </div>
@@ -49,6 +51,8 @@ export function Footer({ settings, services }: { settings: SiteSettings; service
             <p className="text-white">{settings.mortgageAgent} — {settings.agentTitle.replace("—", ",")}</p>
             <p>License # {settings.agentLicense}</p>
             <p className="mt-2">Registered under {settings.brokerageName}</p>
+            {settings.brokerageAddress && <p>{settings.brokerageAddress}</p>}
+            {settings.brokeragePhone && <p>Office: {settings.brokeragePhone}</p>}
             <p>FSRA License #{settings.brokerageLicense}</p>
           </div>
           <p className="text-white/60">{settings.disclaimer}</p>

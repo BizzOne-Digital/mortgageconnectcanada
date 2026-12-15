@@ -26,7 +26,7 @@ export function Logo({ logoUrl, name = "Mortgage Connect Canada", className = ""
           </svg>
           <span className="font-serif text-[1.28rem] tracking-[0.02em] text-white sm:text-[1.42rem]">MORTGAGE CONNECT</span>
           <span className="mt-1 flex items-center gap-2 text-[0.62rem] tracking-[0.5em] text-champagne">
-            <MapleLeaf /> CANADA <MapleLeaf />
+            <MapleLeaf className="h-2.5 w-2.5 text-[#E3262E]" /> CANADA <MapleLeaf className="h-2.5 w-2.5 text-[#E3262E]" />
           </span>
         </span>
       )}

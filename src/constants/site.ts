@@ -16,7 +16,12 @@ export const DEFAULT_SETTINGS = {
   agentLicense: "M26002453",
   brokerageName: "Pegasus Mortgage Lending Center Inc.",
   brokerageLicense: "11479",
-  socialLinks: { facebook: "", instagram: "", linkedin: "", youtube: "" },
+  brokerageAddress: "1457 McCowan Rd, Suite 202, Toronto, ON M1S 5K7",
+  brokeragePhone: "(416) 281-9628",
+  brokerageLogoUrl: "",
+  whatsapp: "16473891711",
+  promoText: "Looking for the best mortgage options? Contact us for the latest interest rates and exclusive mortgage options! We work with multiple banks, lenders and financial institutions.",
+  socialLinks: { facebook: "", instagram: "https://www.instagram.com/mortgageconnectcanada", tiktok: "https://www.tiktok.com/@mortgageconnectca", linkedin: "", youtube: "" },
   disclaimer:
     "Mortgage information provided on this website is for general informational purposes. Mortgage products, rates, terms, and eligibility are subject to lender requirements and individual circumstances. Submission of an inquiry does not constitute a mortgage application or approval.",
   privacyPolicy: `Mortgage Connect Canada ("we") collects the information you choose to submit through this website — such as your name, email address, phone number, the mortgage service you are interested in and any message you include — so that we can respond to your inquiry.
@@ -56,6 +61,7 @@ export const SERVICE_OPTIONS = [
   "Debt Consolidation",
   "Self-Employed Mortgage",
   "Investment Property",
+  "Commercial Mortgage",
   "Other",
 ] as const;
 export type ServiceOption = (typeof SERVICE_OPTIONS)[number];
@@ -170,6 +176,21 @@ export const DEFAULT_SERVICES: ServiceData[] = [
     isFeatured: true,
     formOption: "Investment Property",
   },
+  {
+    title: "Commercial Mortgages from Banks",
+    slug: "commercial-mortgages",
+    shortDescription: "Commercial mortgage options through banks, credit unions and other eligible financial institutions.",
+    description:
+      "Financing a commercial property involves different lenders, documents and criteria than a home. We help you explore commercial mortgage options through banks, credit unions and other eligible financial institutions for buildings, offices and retail plazas. All financing is subject to the lender's requirements.",
+    icon: "Landmark",
+    imageUrl: "/images/services/investment.webp",
+    imageAlt: "Commercial building exterior",
+    benefits: ["Commercial mortgages through banks", "Commercial mortgages through credit unions", "Mortgages through other eligible financial institutions", "Financing for commercial buildings, office buildings and retail plazas", "Subject to the lender's requirements"],
+    sortOrder: 7,
+    isPublished: true,
+    isFeatured: true,
+    formOption: "Commercial Mortgage",
+  },
 ];
 
 export const DEFAULT_FAQS = [
@@ -222,7 +243,7 @@ export const PAGE_DEFS: PageDef[] = [
     seoDescription: DEFAULT_SETTINGS.defaultSEO.description,
     fields: [
       { key: "heroEyebrow", label: "Hero eyebrow", type: "text", default: "Mortgage Solutions in Ontario" },
-      { key: "heroHeadline", label: "Hero headline (wrap gold words in *asterisks*)", type: "textarea", default: "Smart Mortgage Options for *First-Time Buyers*, *Renewals*, and *Refinances*" },
+      { key: "heroHeadline", label: "Hero headline (wrap gold words in *asterisks*)", type: "textarea", default: "Smart Mortgage Options for *First-Time Buyers, Renewals, and Refinances*" },
       { key: "heroSubheadline", label: "Hero supporting text", type: "textarea", default: "Local mortgage guidance built around your numbers, not bank sales scripts." },
       { key: "heroImage", label: "Hero image (desktop)", type: "image", default: "/images/hero/hero-desktop.webp" },
       { key: "heroImageMobile", label: "Hero image (mobile)", type: "image", default: "/images/hero/hero-mobile.webp" },
@@ -248,8 +269,8 @@ export const PAGE_DEFS: PageDef[] = [
     seoDescription: "Meet Sachin Chadha, Licensed Mortgage Agent Level 1 in Ontario, registered under Pegasus Mortgage Lending Center Inc. Personalized, transparent mortgage guidance.",
     fields: [
       { key: "bannerImage", label: "Banner image", type: "image", default: "/images/banners/about.webp" },
-      { key: "agentBio", label: "Agent introduction", type: "textarea", default: "Sachin Chadha works with homebuyers, homeowners and property investors across Ontario to help them understand their mortgage options with clarity.\n\nEvery file starts with listening — understanding your income, plans and comfort level — before comparing options from suitable lenders. You get straightforward explanations, honest answers about trade-offs and steady communication from first conversation to closing." },
-      { key: "agentPhoto", label: "Agent headshot (use the real photo only)", type: "image", default: "" },
+      { key: "agentBio", label: "Agent introduction", type: "textarea", default: "Sachin Chadha works with homebuyers, homeowners and property investors across Ontario to help them understand their mortgage options with clarity. He brings more than 25 years of customer service experience and genuinely loves connecting with people.\n\nEvery file starts with listening — understanding your income, plans and comfort level — before comparing options from suitable lenders. You get straightforward explanations, honest answers about trade-offs and steady communication from first conversation to closing." },
+      { key: "agentPhoto", label: "Agent headshot (use the real photo only)", type: "image", default: "/images/about/sachin-headshot.webp" },
       { key: "mission", label: "Mission", type: "textarea", default: "To help individuals, families, and property investors understand their mortgage options and make informed financial decisions." },
       { key: "showGallery", label: "Show gallery", type: "toggle", default: true },
     ],

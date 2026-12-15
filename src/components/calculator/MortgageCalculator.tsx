@@ -12,8 +12,13 @@ const FREQ: { v: Frequency; l: string }[] = [
   { v: "weekly", l: "Weekly" },
 ];
 
-function NumberInput({ label, value, onChange, prefix, suffix, step = 1000, min = 0, max }: { label: string; value: number; onChange: (n: number) => void; prefix?: string; suffix?: string; step?: number; min?: number; max?: number }) {
+function NumberInput({ label, value, onChange, prefix, suffix, decimals = 0, max }: { label: string; value: number; onChange: (n: number) => void; prefix?: string; suffix?: string; decimals?: number; max?: number }) {
   const id = useId();
+  // Text input (not type="number"): no leading "0", no browser step/range warning outline.
+  const fmt = (n: number) => (decimals ? String(n) : n.toLocaleString("en-CA"));
+  const [text, setText] = useState(fmt(value));
+  const [focused, setFocused] = useState(false);
+  const shown = focused ? text : value ? fmt(value) : "";
   return (
     <div>
       <label htmlFor={id} className="mb-1.5 block text-sm font-medium text-white/85">{label}</label>
@@ -21,14 +26,23 @@ function NumberInput({ label, value, onChange, prefix, suffix, step = 1000, min 
         {prefix && <span className="pl-3.5 text-white/60" aria-hidden="true">{prefix}</span>}
         <input
           id={id}
-          type="number"
-          inputMode="decimal"
-          min={min}
-          max={max}
-          step={step}
-          value={Number.isFinite(value) ? value : ""}
-          onChange={(e) => onChange(e.target.value === "" ? 0 : Number(e.target.value))}
-          className="min-h-12 w-full bg-transparent px-3 text-white outline-none [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none"
+          type="text"
+          inputMode={decimals ? "decimal" : "numeric"}
+          autoComplete="off"
+          value={shown}
+          placeholder="0"
+          onFocus={(e) => { setFocused(true); setText(value ? String(value) : ""); requestAnimationFrame(() => e.target.select()); }}
+          onBlur={() => setFocused(false)}
+          onChange={(e) => {
+            let raw = e.target.value.replace(decimals ? /[^\d.]/g : /\D/g, "");
+            if (decimals) { const [a, ...b] = raw.split("."); raw = b.length ? `${a}.${b.join("").slice(0, decimals)}` : a; }
+            raw = raw.replace(/^0+(?=\d)/, "");
+            setText(raw);
+            let n = Number(raw) || 0;
+            if (max !== undefined && n > max) n = max;
+            onChange(n);
+          }}
+          className="min-h-12 w-full bg-transparent px-3 text-white outline-none placeholder:text-white/30"
         />
         {suffix && <span className="pr-3.5 text-white/60" aria-hidden="true">{suffix}</span>}
       </div>
@@ -50,9 +64,9 @@ export default function MortgageCalculator() {
   return (
     <div className="grid overflow-hidden rounded-md border border-gold/30 bg-charcoal lg:grid-cols-[1.1fr_1fr]">
       <form className="grid gap-5 p-6 sm:grid-cols-2 sm:p-8" onSubmit={(e) => e.preventDefault()} aria-label="Mortgage payment calculator">
-        <NumberInput label="Property purchase price" prefix="$" value={price} onChange={setPrice} step={5000} />
-        <NumberInput label="Down payment" prefix="$" value={down} onChange={setDown} step={5000} max={price} />
-        <NumberInput label="Interest rate (example)" suffix="%" value={rate} onChange={setRate} step={0.05} max={25} />
+        <NumberInput label="Property purchase price" prefix="$" value={price} onChange={setPrice} />
+        <NumberInput label="Down payment" prefix="$" value={down} onChange={setDown} />
+        <NumberInput label="Interest rate (example)" suffix="%" value={rate} onChange={setRate} decimals={2} max={25} />
         <div>
           <label htmlFor={`${fid}-am`} className="mb-1.5 block text-sm font-medium text-white/85">Amortization period</label>
           <select id={`${fid}-am`} value={years} onChange={(e) => setYears(Number(e.target.value))} className="min-h-12 w-full rounded-[4px] border border-white/15 bg-white/5 px-3 text-white focus:border-gold focus:outline-none [&>option]:text-ink">
