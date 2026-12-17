@@ -20,7 +20,7 @@ export const DEFAULT_SETTINGS = {
   brokeragePhone: "(416) 281-9628",
   brokerageLogoUrl: "",
   whatsapp: "16473891711",
-  agentInstagram: "https://www.instagram.com/sachinchadha17",
+  agentInstagram: "",
   // Interest rates are entered by the agent in Admin → Website Settings. The section stays hidden while empty.
   rates: [] as { label: string; rate: string }[],
   ratesNote: "Rates are for illustration, subject to change without notice and to lender approval (O.A.C.). Contact us for a personalized quote.",

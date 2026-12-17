@@ -14,9 +14,10 @@ async function main() {
   const s = await WebsiteSettings.findOne({ key: "main" });
   if (s) {
     const d: Record<string, any> = { ...(s.data ?? {}) }; // eslint-disable-line @typescript-eslint/no-explicit-any
-    for (const k of ["brokerageAddress", "brokeragePhone", "brokerageLogoUrl", "whatsapp", "promoText", "agentInstagram", "ratesNote"] as const) if (!d[k]) d[k] = DEFAULT_SETTINGS[k];
+    for (const k of ["brokerageAddress", "brokeragePhone", "brokerageLogoUrl", "whatsapp", "promoText", "ratesNote"] as const) if (!d[k]) d[k] = DEFAULT_SETTINGS[k];
     d.socialLinks = { ...DEFAULT_SETTINGS.socialLinks, ...(d.socialLinks ?? {}) };
     for (const k of ["instagram", "tiktok"] as const) if (!d.socialLinks[k]) d.socialLinks[k] = DEFAULT_SETTINGS.socialLinks[k];
+    d.agentInstagram = ""; // client asked to remove the personal Instagram link
     s.data = d; s.markModified("data"); await s.save();
   }
   await PageContent.updateOne({ pageKey: "home" }, { $set: { "sections.heroHeadline": def("home", "heroHeadline"), "sections.aboutImage": def("home", "aboutImage") } });
