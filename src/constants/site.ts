@@ -183,8 +183,8 @@ export const DEFAULT_SERVICES: ServiceData[] = [
     description:
       "Financing a commercial property involves different lenders, documents and criteria than a home. We help you explore commercial mortgage options through banks, credit unions and other eligible financial institutions for buildings, offices and retail plazas. All financing is subject to the lender's requirements.",
     icon: "Landmark",
-    imageUrl: "/images/services/investment.webp",
-    imageAlt: "Commercial building exterior",
+    imageUrl: "",
+    imageAlt: "",
     benefits: ["Commercial mortgages through banks", "Commercial mortgages through credit unions", "Mortgages through other eligible financial institutions", "Financing for commercial buildings, office buildings and retail plazas", "Subject to the lender's requirements"],
     sortOrder: 7,
     isPublished: true,
