@@ -11,7 +11,7 @@ export function Footer({ settings, services }: { settings: SiteSettings; service
   return (
     <footer className="relative border-t border-gold/25 bg-navy text-white/75">
       <div className="gold-rule opacity-60" />
-      <div className="container-x grid gap-12 py-16 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1.2fr_1.2fr]">
+      <div className="container-x grid gap-12 py-16 sm:grid-cols-2 lg:grid-cols-[1.3fr_0.8fr_1.2fr_1.5fr]">
         <div>
           <Logo logoUrl={settings.logoUrl} name={settings.businessName} />
           <p className="mt-6 max-w-xs text-sm leading-relaxed">Personalized mortgage guidance for homebuyers, homeowners and investors across {settings.serviceArea}.</p>
@@ -39,7 +39,7 @@ export function Footer({ settings, services }: { settings: SiteSettings; service
           <h2 className="font-serif text-lg text-white">Contact</h2>
           <ul className="mt-5 space-y-3 text-sm">
             <li><a href={telHref(settings.phone)} className="flex items-center gap-3 hover:text-champagne"><Phone className="h-4 w-4 text-gold" aria-hidden="true" />{settings.phone}</a></li>
-            <li><a href={`mailto:${settings.email}`} className="flex items-center gap-3 break-all hover:text-champagne"><Mail className="h-4 w-4 shrink-0 text-gold" aria-hidden="true" />{settings.email}</a></li>
+            <li><a href={`mailto:${settings.email}`} className="flex items-center gap-3 whitespace-nowrap text-[13px] hover:text-champagne sm:text-sm"><Mail className="h-4 w-4 shrink-0 text-gold" aria-hidden="true" />{settings.email}</a></li>
             {settings.whatsapp && <li><a href={`https://wa.me/${settings.whatsapp}`} target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 hover:text-champagne"><SocialIcon name="whatsapp" className="h-4 w-4 text-gold" />WhatsApp</a></li>}
             <li className="flex items-center gap-3"><MapPin className="h-4 w-4 text-gold" aria-hidden="true" />{settings.serviceArea}</li>
           </ul>

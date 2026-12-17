@@ -25,7 +25,7 @@ export default async function ContactPage() {
   ];
   return (
     <>
-      <PageBanner eyebrow="Contact Us" title={s.heading} intro={s.intro} image={s.bannerImage} imageAlt="Elegant modern office interior" crumb="Contact" path="/contact" />
+      <PageBanner eyebrow="Contact Us" title={s.heading} intro={s.intro} image={s.bannerImage} imageAlt="Brick family home in Ontario" crumb="Contact" path="/contact" />
       <section className="bg-ivory py-20 sm:py-24">
         <div className="container-x grid gap-10 lg:grid-cols-[0.85fr_1.15fr]">
           <aside aria-labelledby="ci-title" className="flex flex-col gap-6">

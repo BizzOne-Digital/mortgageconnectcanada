@@ -18,7 +18,7 @@ export function WhyChoose() {
       <div className="container-x grid items-center gap-14 lg:grid-cols-[1fr_1.15fr]">
         <Reveal className="relative order-2 lg:order-1">
           <div className="relative aspect-[14/11] overflow-hidden rounded-[3px]">
-            <Image src="/images/sections/why-choose-us.webp" alt="Mortgage professional reviewing client details in a meeting room" fill sizes="(min-width:1024px) 45vw, 100vw" className="object-cover" />
+            <Image src="/images/sections/why-choose-us.webp" alt="Mortgage Connect Canada meeting with a client, mortgage approved" fill sizes="(min-width:1024px) 45vw, 100vw" className="object-cover" />
           </div>
           <span className="absolute -left-3 -top-3 h-24 w-24 border-l border-t border-gold/70" aria-hidden="true" />
         </Reveal>
