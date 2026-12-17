@@ -124,7 +124,7 @@ export const DEFAULT_SERVICES: ServiceData[] = [
       "A renewal is a good moment to review your mortgage rather than simply signing the offer you receive. We look at your current terms, compare available options and explain whether switching lenders may make sense for you.",
     icon: "RefreshCw",
     imageUrl: "/images/services/renewals.webp",
-    imageAlt: "Professional reviewing mortgage paperwork at a desk",
+    imageAlt: "Mortgage Connect Canada meeting with a client, mortgage approved",
     benefits: ["Review of your existing terms", "Comparison of lender options", "Renewal strategy before maturity", "Switching lenders where appropriate"],
     sortOrder: 3,
     isPublished: true,
