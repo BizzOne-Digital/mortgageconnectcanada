@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useState } from "react";
-import { Loader2 } from "lucide-react";
+import { Loader2, Plus, Trash2 } from "lucide-react";
 import { adminFetch } from "./client";
 import { Badge, PageHead, useAdminUi } from "./ui";
 import { ImageUpload } from "./ImageUpload";
@@ -57,11 +57,26 @@ export function SettingsForm() {
           {txt("agentTitle", "Agent title")}
           {txt("agentLicense", "Agent license #")}
           {txt("brokerageName", "Brokerage name")}
+          {txt("agentInstagram", "Agent personal Instagram URL (shown on the About page)")}
           {txt("brokerageLicense", "Brokerage FSRA license #")}
           {txt("brokerageAddress", "Brokerage address")}
           {txt("brokeragePhone", "Brokerage office phone")}
           <ImageUpload label="Brokerage logo (optional)" folder="misc" value={s.brokerageLogoUrl} onChange={(v) => setS({ ...s, brokerageLogoUrl: v })} aspect="aspect-[3/1]" />
           <p className="rounded bg-amber-50 p-3 text-xs text-amber-900">Licensing details and brokerage disclosures must be confirmed by the agent and brokerage before launch.</p>
+        </section>
+        <section className="admin-card space-y-4 p-6 lg:col-span-2">
+          <h2 className="font-semibold">Interest rates (shown on the home page; remove all rows to hide the section)</h2>
+          {(s.rates ?? []).map((r, i) => (
+            <div key={i} className="grid grid-cols-[1fr_140px_auto] items-end gap-3">
+              <label className="block"><span className="admin-label">Term / product</span><input className="admin-input" placeholder="5-Year Fixed" value={r.label} onChange={(e) => setS({ ...s, rates: s.rates.map((x, j) => (j === i ? { ...x, label: e.target.value } : x)) })} /></label>
+              <label className="block"><span className="admin-label">Rate</span><input className="admin-input" placeholder="4.39%" value={r.rate} onChange={(e) => setS({ ...s, rates: s.rates.map((x, j) => (j === i ? { ...x, rate: e.target.value } : x)) })} /></label>
+              <button type="button" className="admin-btn" aria-label="Remove rate" onClick={() => setS({ ...s, rates: s.rates.filter((_, j) => j !== i) })}><Trash2 className="h-4 w-4" /></button>
+            </div>
+          ))}
+          {errors.rates && <span className="text-sm text-red-700">{errors.rates}</span>}
+          <button type="button" className="admin-btn" onClick={() => setS({ ...s, rates: [...(s.rates ?? []), { label: "", rate: "" }] })}><Plus className="h-4 w-4" /> Add rate</button>
+          {txt("ratesUpdated", "Last updated (e.g. December 17, 2026)")}
+          {txt("ratesNote", "Note shown under the rates", true)}
         </section>
         <section className="admin-card space-y-4 p-6">
           <h2 className="font-semibold">Social media (shown only when filled in)</h2>

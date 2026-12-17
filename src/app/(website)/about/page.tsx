@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import { SocialIcon } from "@/components/shared/SocialIcons";
 import { CalendarDays, Eye, HeartHandshake, MessageSquareText, ShieldCheck, Sparkles, UserRound } from "lucide-react";
 import { PageBanner } from "@/components/shared/PageBanner";
 import { SectionHeading } from "@/components/shared/SectionHeading";
@@ -55,7 +56,10 @@ export default async function AboutPage() {
             <h2 id="agent-title" className="h-section mt-3">{settings.mortgageAgent}</h2>
             <p className="mt-2 text-lg text-gold-deep">{settings.agentTitle} · License # {settings.agentLicense}</p>
             {s.agentBio.split(/\n{2,}/).map((p, i) => <p key={i} className="mt-5 leading-relaxed text-slate">{p}</p>)}
-            <LeadButton kind="consultation" className="btn btn-gold mt-8"><CalendarDays className="h-4 w-4" aria-hidden="true" /> Book a Mortgage Consultation</LeadButton>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <LeadButton kind="consultation" className="btn btn-gold"><CalendarDays className="h-4 w-4" aria-hidden="true" /> Book a Mortgage Consultation</LeadButton>
+              {settings.agentInstagram && <a href={settings.agentInstagram} target="_blank" rel="noopener noreferrer" className="btn border border-gold/60 text-ink hover:bg-gold/10"><SocialIcon name="instagram" className="h-4 w-4" /> Follow {settings.mortgageAgent.split(" ")[0]} on Instagram</a>}
+            </div>
           </Reveal>
         </div>
       </section>
